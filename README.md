@@ -54,3 +54,8 @@ the same expansion takes one lap.
 
 [Starting board](two-lap-spiral/board.txt) ·
 [Lean proof](two-lap-spiral/lean/Twin.lean)
+
+## Reuse
+
+Feel free to use and build on anything we share here. No need to ask first.
+Please give credit and follow the [license terms](https://github.com/404RubberDuck/langton-ant-research/blob/main/LICENSE).
