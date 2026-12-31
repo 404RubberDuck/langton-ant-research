@@ -1,0 +1,34 @@
+{% if content contains '$' or content contains '\[' or content contains '\(' %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.css"
+      integrity="sha384-BEr4uE5jhhMZajMxrUuiDsUH3oYU4Sa5CAHJFgwRcgDPPGPQYWen85GahgSWzGOr" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.js"
+        integrity="sha384-XiaKOUE+Icv8TQR/khDY2VqGlKBvSNShT4Fj7d5e+K0XvRjP1jhIpNN18oG+Vvd/" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/contrib/auto-render.min.js"
+        integrity="sha384-EuueiR9dKnqzLXvC6pAUEt3tJ1tkTlO97f7N3Ce89pwD4ImNXZ4caczsLvoGyxPi" crossorigin="anonymous"></script>
+<style>
+  .markdown-body .katex { font-size: 1.1em; }
+  .markdown-body p .katex { display: inline-block; max-width: 100%; }
+  .markdown-body .katex-display { overflow-x: auto; padding: .5em 0; margin: .5em 0; }
+  .markdown-body .katex-display > .katex {
+    font-size: clamp(.9em, 4.9vw, 1.1em);
+    min-width: max-content;
+  }
+  @media (max-width: 375px) {
+    .markdown-body table :is(th, td) { padding-inline: 7px; }
+  }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.renderMathInElement) return;
+    renderMathInElement(document.querySelector('.markdown-body'), {
+      // GitHub uses dollar signs. Jekyll also emits bracketed display math.
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });
+  });
+</script>
+{% endif %}
