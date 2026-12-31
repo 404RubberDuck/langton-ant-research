@@ -1,0 +1,16 @@
+name = "LangtonResearch"
+version = "1.0.0"
+defaultTargets = ["TriLaw"]
+moreLeanArgs = ["-s131072", "-j1", "-DElab.async=false", "--trust=0"]
+
+[[lean_lib]]
+name = "TriLaw"
+roots = ["Challenge", "Corner.Walk", "Corner.Slide", "Geometry",
+         "Pump", "Sides", "Rows", "TriBoard", "TriCap", "TriMargin",
+         "TriTable", "TriMasks", "TriReplayA", "TriReplayB", "TriReplayC",
+         "TriRun", "TriSize", "TriScores", "TriWind", "TriLaw"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"

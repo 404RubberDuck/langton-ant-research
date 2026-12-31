@@ -10,8 +10,10 @@ outward forever and never settles into a highway of any period.
 
 ## Watch it
 
-Download [watch.html](watch.html) and open it in a browser. The replay
-runs offline and includes the starting board. Use the arrow keys to
+**[Watch interactive simulation](https://404rubberduck.github.io/langton-ant-research/two-lap-spiral/watch.html)**
+
+For offline use, download [watch.html](watch.html) and open it in a browser.
+Use the arrow keys to
 step through the first 64 laps or press **N** to finish the current lap.
 
 Choose **Lap colors** to see the path and board together. Blue and
