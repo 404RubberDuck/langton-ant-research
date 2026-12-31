@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this work if you use either spiral, its starting board or its proof."
+message: "Please cite this work if you use a spiral, its starting board or its proof."
 title: "Langton’s ant research"
 type: software
 authors:

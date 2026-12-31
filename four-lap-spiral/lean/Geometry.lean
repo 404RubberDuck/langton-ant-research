@@ -1,0 +1,86 @@
+import Challenge
+
+/-! Positions, distance from the origin, and the linear escape bound
+for any eventually translating path of the standard ant. -/
+
+namespace Third
+open Ant
+
+abbrev Board := Finset Cell
+
+def point (B : Board) (t : ℕ) : Cell := (run B t).pos
+
+def rad (p : Cell) := max p.1.natAbs p.2.natAbs
+
+/-- ∃ T, P > 0 and v ≠ 0 with p_(t+P) = p_t + v for every t ≥ T.
+T may be zero. The board at time t need not translate. -/
+def Highway (B : Board) : Prop :=
+  ∃ T P : ℕ, 0 < P ∧ ∃ v : Cell, v ≠ (0,0) ∧ ∀ t ≥ T,
+    point B (t+P) = ((point B t).1 + v.1, (point B t).2 + v.2)
+
+def Linear (B : Board) : Prop :=
+  ∃ c k : ℕ, 0 < c ∧ ∀ t, t ≤ c * rad (point B t) + k
+
+private theorem bounded_prefix (f : ℕ → ℕ) (n : ℕ) :
+    ∃ k, ∀ r < n, f r ≤ k := by
+  induction n with
+  | zero => exact ⟨0, by intro r hr; omega⟩
+  | succ n ih =>
+    obtain ⟨k, hk⟩ := ih
+    refine ⟨max k (f n), ?_⟩
+    intro r hr
+    by_cases h : r = n
+    · subst r; omega
+    · have := hk r (by omega); omega
+
+private theorem axis (q : ℕ) (x d : ℤ) (h : d ≠ 0) :
+    q ≤ (x + (q : ℤ) * d).natAbs + x.natAbs := by
+  rcases lt_or_gt_of_ne h with neg | pos
+  · have hq := Int.mul_le_mul_of_nonneg_left (show d ≤ -1 by omega) (Int.ofNat_nonneg q)
+    rw [Int.mul_neg_one] at hq
+    omega
+  · have hq := Int.mul_le_mul_of_nonneg_left (show 1 ≤ d by omega) (Int.ofNat_nonneg q)
+    rw [Int.mul_one] at hq
+    omega
+
+/-- For arbitrary onset T, period P > 0 and nonzero drift v,
+an eventual translation of p_t implies t ≤ c ‖p_t‖∞ + k at *every* t. -/
+theorem highway_linear {B : Board} (h : Highway B) : Linear B := by
+  obtain ⟨T,P,hP,v,hv,h⟩ := h
+  obtain ⟨k,hk⟩ := bounded_prefix (fun r => rad (point B (T+r))) P
+  refine ⟨P,T+P+P*k,hP,?_⟩
+  intro t
+  by_cases ht : t < T
+  · omega
+  let r := (t-T) % P
+  let q := (t-T) / P
+  have hr : r < P := Nat.mod_lt _ hP
+  have hdiv : t = T+r+P*q := by
+    have : r+P*q = t-T := Nat.mod_add_div _ _
+    omega
+  let a := point B (T+r)
+  have he (n : ℕ) :
+      point B (T+r+P*n) = (a.1+(n:ℤ)*v.1, a.2+(n:ℤ)*v.2) := by
+    induction n with
+    | zero => simp [a]
+    | succ n ih =>
+      rw [Nat.mul_succ, ← Nat.add_assoc, h _ (by omega), ih]
+      simp only [show ((n+1:ℕ):ℤ) = (n:ℤ)+1 by omega, Int.add_mul, Int.one_mul, Int.add_assoc]
+  have small : rad a ≤ k := hk r hr
+  have step : q ≤ rad (point B t) + k := by
+    rw [hdiv,he]
+    simp only [rad] at small ⊢
+    by_cases vx : v.1 = 0
+    · have vy : v.2 ≠ 0 := by
+        intro hy
+        exact hv (Prod.ext vx hy)
+      have := axis q a.2 v.2 vy
+      omega
+    · have := axis q a.1 v.1 vx
+      omega
+  have hm := Nat.mul_le_mul_left P step
+  rw [Nat.mul_add] at hm
+  omega
+
+#print axioms highway_linear
+end Third

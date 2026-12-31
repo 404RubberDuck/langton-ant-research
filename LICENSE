@@ -4,9 +4,10 @@ Benjamin Gundersen, 2026
 Animations
 ----------
 
-The animations two-lap-spiral/spiral.gif and three-lap-spiral/spiral.gif
-are licensed under the Creative Commons Attribution 4.0 International
-License (CC BY 4.0). See LICENSE-CC-BY-4.0.txt or
+The animations two-lap-spiral/spiral.gif, three-lap-spiral/spiral.gif and
+four-lap-spiral/spiral.gif are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0). See
+LICENSE-CC-BY-4.0.txt or
 https://creativecommons.org/licenses/by/4.0/.
 
 Software, data and documentation
@@ -16,7 +17,7 @@ The MIT License below applies to the remaining original material,
 including the Lean projects, Python programs, offline replays, starting
 boards, turn sequences and Markdown files.
 
-The following files in both two-lap-spiral/lean and three-lap-spiral/lean
+The following files in the lean folder of each spiral
 are reused under the same MIT License and copyright notice from the
 original project, Langton’s ant need not build a highway by Benjamin
 Gundersen.
